@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BE IT Final Year Project — Design Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --surface: #FFFDF8;
+    --ink: #1A1612;
+    --ink-2: #3D352A;
+    --ink-3: #6B5E50;
+    --accent: #C0392B;
+    --accent-2: #E67E22;
+    --accent-light: #FDE8D8;
+    --rule: #D4C9B8;
+    --tag-bg: #EDE7DA;
+    --green: #1E7A4D;
+    --blue: #1B4F8A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  /* ── Deck Shell ─────────────────────────────────────── */
+  .deck {
+    width: 100vw; height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 56px 72px 44px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(60px);
+    transition: opacity .48s cubic-bezier(.4,0,.2,1), transform .48s cubic-bezier(.4,0,.2,1);
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(0);
+  }
+  .slide.exit {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity .32s ease, transform .32s ease;
+  }
+
+  /* ── Common Layout Parts ──────────────────────────────── */
+  .slide-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--ink-3);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .slide-number::after {
+    content: '';
+    display: block;
+    height: 1px;
+    flex: 1;
+    background: var(--rule);
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.5vw, 40px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    max-width: 640px;
+    margin-bottom: 36px;
+  }
+
+  /* ── Cards / Grid ──────────────────────────────────── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex: 1; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .card.green::before { background: var(--green); }
+  .card.blue::before  { background: var(--blue); }
+  .card.orange::before { background: var(--accent-2); }
+
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .card p, .card li {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .card ul { padding-left: 14px; }
+  .card li { margin-bottom: 3px; }
+
+  /* ── Tag Pills ──────────────────────────────────────── */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--ink-2);
+    letter-spacing: .04em;
+  }
+  .tag.accent { background: var(--accent-light); border-color: #E8A89A; color: var(--accent); }
+  .tag.green  { background: #D4EDDA; border-color: #A8D5B5; color: var(--green); }
+  .tag.blue   { background: #D0DFF5; border-color: #9DB7E0; color: var(--blue); }
+
+  /* ── Checklist ──────────────────────────────────────── */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 13px; line-height: 1.55; color: var(--ink-2);
+  }
+  .checklist .dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--tag-bg); border: 2px solid var(--rule);
+    flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; color: var(--accent);
+  }
+  .checklist .dot.ok { background: #D4EDDA; border-color: var(--green); color: var(--green); }
+
+  /* ── Big Stat / Callout ─────────────────────────────── */
+  .callout {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .callout .stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+  .callout .stat-label {
+    font-size: 12px;
+    color: #C0B8B0;
+    letter-spacing: .06em;
+  }
+
+  /* ── Horizontal Rule ──────────────────────────────── */
+  .rule {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  /* ── Two-column layout ────────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    flex: 1;
+  }
+  .col { display: flex; flex-direction: column; gap: 14px; }
+
+  /* ── Step List ────────────────────────────────────── */
+  .steps { display: flex; flex-direction: column; gap: 14px; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--ink); color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body h4 {
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .step-body p {
+    font-size: 12px; line-height: 1.6; color: var(--ink-3);
+  }
+
+  /* ── Decorative corner accent ─────────────────────── */
+  .corner-accent {
+    position: absolute;
+    bottom: 40px; right: 60px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--rule);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ── Footer ───────────────────────────────────────── */
+  .slide-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .slide-footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: .1em;
+  }
+
+  /* ── Nav ──────────────────────────────────────────── */
+  .nav {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 40px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    z-index: 100;
+  }
+  .nav button {
+    border: none; background: none; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-2);
+    transition: background .2s;
+    font-size: 15px;
+  }
+  .nav button:hover { background: var(--tag-bg); }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .nav .progress {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    min-width: 48px;
+    text-align: center;
+  }
+  .nav .dots {
+    display: flex; gap: 6px;
+  }
+  .nav .dot-item {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--rule);
+    transition: background .3s, transform .3s;
+    cursor: pointer;
+  }
+  .nav .dot-item.active {
+    background: var(--accent);
+    transform: scale(1.4);
+  }
+
+  /* ── Slide-specific overrides ─────────────────────── */
+  #slide-1 { justify-content: center; }
+  #slide-1 .kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  #slide-1 h1 { font-size: clamp(40px, 6vw, 78px); }
+  #slide-1 .subtitle {
+    font-size: 17px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  #slide-1 .meta {
+    display: flex; gap: 24px; align-items: center;
+  }
+  #slide-1 .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: .12em;
+  }
+  #slide-1 .meta-divider { width: 1px; height: 20px; background: var(--rule); }
+  .big-bg-text {
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: var(--rule);
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1;
+    opacity: .5;
+  }
+
+  /* comparison table on slide 3 */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .compare-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: left;
+    padding: 8px 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .compare-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-2);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+  }
+  .badge-r { background: #FDECEA; color: var(--accent); }
+  .badge-g { background: #D4EDDA; color: var(--green); }
+  .badge-b { background: #D0DFF5; color: var(--blue); }
+
+  /* mvp bar */
+  .mvp-bar { display: flex; gap: 0; border-radius: 8px; overflow: hidden; margin: 16px 0; }
+  .mvp-seg {
+    height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .08em;
+    color: #fff;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- ── SLIDE 1: Title ─────────────────────────────── -->
+  <section class="slide active" id="slide-1">
+    <div class="big-bg-text">FYP</div>
+    <div class="kicker">BE Information Technology · Final Year Project</div>
+    <h1>Designing Your<br/>Final Year<br/>Project</h1>
+    <p class="subtitle">Designed by Prof. Rahul M. Samant | HOD-IT, NBNSTIC.</p>
+    <div class="meta">
+      <span class="meta-item">7 TOPICS</span>
+      <div class="meta-divider"></div>
+      <span class="meta-item">TECHNOLOGY · REQUIREMENTS · FEATURES</span>
+      <div class="meta-divider"></div>
+      <span class="meta-item">TESTING · MVP · PUBLICATION</span>
+    </div>
+    <div class="slide-footer">
+      <span>BE IT — FINAL YEAR PROJECT GUIDE</span>
+      <span>BEGIN ↓</span>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 2: Selecting Technology ─────────────── -->
+  <section class="slide" id="slide-2">
+    <div class="slide-number">01 / 07 &nbsp; TECHNOLOGY SELECTION</div>
+    <div class="eyebrow">Language · Framework · Platform</div>
+    <h2>Choosing the Right<br/>Technology Stack</h2>
+    <div class="grid-3" style="flex:1;align-items:start;gap:16px;">
+      <div class="card blue">
+        <div class="card-icon">🧠</div>
+        <h3>Pick What You Know</h3>
+        <p>Your strongest language gives you speed and confidence. A familiar stack lets you focus on problem-solving, not syntax.</p>
+        <div class="tags">
+          <span class="tag blue">Python</span>
+          <span class="tag blue">Java</span>
+          <span class="tag blue">JavaScript</span>
+        </div>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">⚙️</div>
+        <h3>Match Domain to Stack</h3>
+        <p>AI/ML → Python. Enterprise web → Java/Spring. Real-time apps → Node.js. Mobile → Flutter/React Native. Choose based on domain fit.</p>
+        <div class="tags">
+          <span class="tag accent">Django</span>
+          <span class="tag accent">Spring Boot</span>
+          <span class="tag accent">Flutter</span>
+        </div>
+      </div>
+      <div class="card green">
+        <div class="card-icon">🚀</div>
+        <h3>Consider Deployment</h3>
+        <p>Cloud-ready stacks (Node, Python, Go) deploy easily on AWS, GCP, Render, or Vercel. Pick a platform with a free tier for demos.</p>
+        <div class="tags">
+          <span class="tag green">Render</span>
+          <span class="tag green">Vercel</span>
+          <span class="tag green">Firebase</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗄️</div>
+        <h3>Database Choice</h3>
+        <ul>
+          <li>Relational data → PostgreSQL / MySQL</li>
+          <li>Flexible schema → MongoDB</li>
+          <li>Real-time sync → Firebase</li>
+          <li>Cache/sessions → Redis</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <h3>Avoid These Pitfalls</h3>
+        <ul>
+          <li>Don't adopt a new language for the FYP</li>
+          <li>Avoid over-engineering early</li>
+          <li>Skip trendy tech with thin documentation</li>
+          <li>Don't mix 4+ frameworks at once</li>
+        </ul>
+      </div>
+      <div class="callout" style="justify-content:center;">
+        <span class="stat">1</span>
+        <span class="stat-label">PRIMARY LANGUAGE</span>
+        <p style="font-size:11px;color:#C0B8B0;margin-top:8px;">One strong language beats three average ones. Master your stack before expanding.</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>BE IT — FINAL YEAR PROJECT GUIDE</span>
+      <span>TECHNOLOGY SELECTION</span>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 3: Requirements ─────────────────────── -->
+  <section class="slide" id="slide-3">
+    <div class="slide-number">02 / 07 &nbsp; REQUIREMENTS ENGINEERING</div>
+    <div class="eyebrow">Functional · Non-Functional Requirements</div>
+    <h2>Defining What Your<br/>Project Must Do</h2>
+    <div class="two-col">
+      <div class="col">
+        <div class="card blue" style="flex:1;">
+          <div class="card-icon">🎯</div>
+          <h3>Functional Requirements</h3>
+          <p style="margin-bottom:10px;">What the system <strong>does</strong>. Actions users can perform and system responses.</p>
+          <ul>
+            <li>User registration and login</li>
+            <li>Core domain operations (CRUD)</li>
+            <li>Search, filter, sort features</li>
+            <li>Notifications or alerts</li>
+            <li>Report generation or exports</li>
+            <li>Role-based access control</li>
+          </ul>
+          <p style="margin-top:10px;font-style:italic;font-size:11px;color:var(--ink-3);">Write as: "The system shall allow users to…"</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card orange" style="flex:1;">
+          <div class="card-icon">📐</div>
+          <h3>Non-Functional Requirements</h3>
+          <p style="margin-bottom:10px;">How well the system performs. Quality attributes that govern user experience.</p>
+          <ul>
+            <li><strong>Performance</strong> — page load &lt; 2 s</li>
+            <li><strong>Security</strong> — encrypted passwords, HTTPS</li>
+            <li><strong>Scalability</strong> — handle 100+ concurrent users</li>
+            <li><strong>Reliability</strong> — 99% uptime target</li>
+            <li><strong>Usability</strong> — navigable in under 3 clicks</li>
+            <li><strong>Maintainability</strong> — documented codebase</li>
+          </ul>
+          <p style="margin-top:10px;font-style:italic;font-size:11px;color:var(--ink-3);">Make them measurable — avoid vague words like "fast".</p>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 20px;margin-top:18px;display:flex;align-items:center;gap:16px;">
+      <span style="font-size:20px;">💡</span>
+      <p style="font-size:12.5px;color:var(--ink-2);">Use a <strong>Requirements Traceability Matrix (RTM)</strong> to map every requirement to a design decision, test case, and implementation module — examiners love it.</p>
+    </div>
+    <div class="slide-footer">
+      <span>BE IT — FINAL YEAR PROJECT GUIDE</span>
+      <span>REQUIREMENTS ENGINEERING</span>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 4: Features ──────────────────────────── -->
+  <section class="slide" id="slide-4">
+    <div class="slide-number">03 / 07 &nbsp; FEATURE PLANNING</div>
+    <div class="eyebrow">Must-Have vs. Cosmetic Features</div>
+    <h2>Prioritising What<br/>You Build</h2>
+    <div class="two-col">
+      <div class="col">
+        <div class="card" style="border-color:#C0392B;flex:1;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:22px;">🔒</span>
+            <h3 style="margin:0;color:var(--accent);">Must-Have Features</h3>
+          </div>
+          <p style="margin-bottom:10px;">Core functionality without which the system cannot fulfil its purpose. Non-negotiable for submission.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num" style="background:var(--accent);">1</div>
+              <div class="step-body"><h4>Authentication & Authorisation</h4><p>Login, logout, role management</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="background:var(--accent);">2</div>
+              <div class="step-body"><h4>Primary Use-Case Flow</h4><p>The main action your app exists to do</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="background:var(--accent);">3</div>
+              <div class="step-body"><h4>Data Persistence</h4><p>Store, retrieve, and display real data</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="background:var(--accent);">4</div>
+              <div class="step-body"><h4>Error Handling & Validation</h4><p>Graceful failures, input checks</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" style="border-color:var(--accent-2);flex:1;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:22px;">✨</span>
+            <h3 style="margin:0;color:var(--accent-2);">Cosmetic / Nice-to-Have</h3>
+          </div>
+          <p style="margin-bottom:10px;">Features that improve experience but do not affect core functionality. Build these only after must-haves are solid.</p>
+          <ul style="font-size:12.5px;color:var(--ink-2);line-height:1.8;padding-left:16px;">
+            <li>Dark mode / theme switcher</li>
+            <li>Animated transitions and loading states</li>
+            <li>Dashboard widgets and charts</li>
+            <li>Email or push notifications</li>
+            <li>Multilingual / i18n support</li>
+            <li>PDF export of reports</li>
+            <li>Profile photo upload</li>
+            <li>Advanced search filters</li>
+          </ul>
+          <div style="background:var(--accent-light);border-radius:8px;padding:10px 14px;margin-top:14px;">
+            <p style="font-size:11.5px;color:var(--ink-2);">⚠️ Cosmetic features trap teams. Finish the core; polish later. A working ugly app scores better than a broken beautiful one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>BE IT — FINAL YEAR PROJECT GUIDE</span>
+      <span>FEATURE PLANNING</span>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 5: Test Cases & Design ──────────────── -->
+  <section class="slide" id="slide-5">
+    <div class="slide-number">04 / 07 &nbsp; TESTING STRATEGY</div>
+    <div class="eyebrow">Test Case Design & Quality Assurance</div>
+    <h2>Testing Your Project<br/>Systematically</h2>
+    <div class="grid-4" style="align-items:start;">
+      <div class="card blue">
+        <div class="card-icon">📋</div>
+        <h3>Unit Testing</h3>
+        <p>Test individual functions or methods in isolation. Use pytest (Python), JUnit (Java), or Jest (JS).</p>
+        <div class="tags" style="margin-top:8px;"><span class="tag blue">pytest</span><span class="tag blue">Jest</span></div>
+      </div>
+      <div class="card green">
+        <div class="card-icon">🔗</div>
+        <h3>Integration Testing</h3>
+        <p>Verify that modules work together — API ↔ DB, frontend ↔ backend. Use Postman or Supertest.</p>
+        <div class="tags" style="margin-top:8px;"><span class="tag green">Postman</span><span class="tag green">Supertest</span></div>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">🖥️</div>
+        <h3>System / E2E Testing</h3>
+        <p>Simulate real user journeys end-to-end. Selenium or Playwright automates browser actions.</p>
+        <div class="tags" style="margin-top:8px;"><span class="tag accent">Playwright</span><span class="tag accent">Selenium</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <h3>User Acceptance Testing</h3>
+        <p>Real users validate the system meets requirements. Collect structured feedback with a SUS questionnaire.</p>
+        <div class="tags" style="margin-top:8px;"><span class="tag">SUS</span><span class="tag">Feedback Form</span></div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin-top:16px;">
+      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:12px;text-transform:uppercase;">Test Case Template</p>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;font-size:11.5px;">
+        <div style="padding:6px 10px;background:var(--ink);color:#fff;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;">TC ID</div>
+        <div style="padding:6px 10px;background:var(--ink);color:#fff;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;">Description</div>
+        <div style="padding:6px 10px;background:var(--ink);color:#fff;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;">Input</div>
+        <div style="padding:6px 10px;background:var(--ink);color:#fff;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;">Expected Output</div>
+        <div style="padding:6px 10px;background:var(--ink);color:#fff;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;">Status</div>
+        <div style="padding:6px 10px;border-bottom:1px solid var(--rule);color:var(--ink-3);">TC-01</div>
+        <div style="padding:6px 10px;border-bottom:1px solid var(--rule);color:var(--ink-2);">Valid login</div>
+        <div style="padding:6px 10px;border-bottom:1px solid var(--rule);color:var(--ink-2);">username + password</div>
+        <div style="padding:6px 10px;border-bottom:1px solid var(--rule);color:var(--ink-2);">Dashboard loads</div>
+        <div style="padding:6px 10px;border-bottom:1px solid var(--rule);"><span class="badge badge-g">PASS</span></div>
+        <div style="padding:6px 10px;color:var(--ink-3);">TC-02</div>
+        <div style="padding:6px 10px;color:var(--ink-2);">Wrong password</div>
+        <div style="padding:6px 10px;color:var(--ink-2);">invalid password</div>
+        <div style="padding:6px 10px;color:var(--ink-2);">Error message shown</div>
+        <div style="padding:6px 10px;"><span class="badge badge-g">PASS</span></div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>BE IT — FINAL YEAR PROJECT GUIDE</span>
+      <span>TESTING STRATEGY</span>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 6: MVP ───────────────────────────────── -->
+  <section class="slide" id="slide-6">
+    <div class="slide-number">05 / 07 &nbsp; MINIMUM VIABLE PRODUCT</div>
+    <div class="eyebrow">The MVP Philosophy</div>
+    <h2>Why the MVP is the<br/>Most Important Concept</h2>
+    <div class="two-col" style="gap:24px;">
+      <div class="col" style="gap:12px;">
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.7;">An <strong>MVP</strong> is the simplest version of your project that delivers real value and works end-to-end. It is not a prototype — it is a functional product stripped to its essence.</p>
+        <div class="mvp-bar">
+          <div class="mvp-seg" style="width:40%;background:var(--accent);">MUST-HAVE</div>
+          <div class="mvp-seg" style="width:35%;background:var(--accent-2);">SHOULD-HAVE</div>
+          <div class="mvp-seg" style="width:25%;background:#95A5A6;font-size:9px;">NICE-TO-HAVE</div>
+        </div>
+        <p style="font-size:11px;color:var(--ink-3);font-family:'DM Mono',monospace;letter-spacing:.06em;">MVP = 40% of your feature list, 100% working</p>
+        <div class="callout" style="margin-top:4px;">
+          <span class="stat">Week 8</span>
+          <span class="stat-label">TARGET: MVP COMPLETE</span>
+          <p style="font-size:11px;color:#C0B8B0;margin-top:6px;">If your core feature isn't working by mid-semester, cut scope — don't cut sleep.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;">
+          <p style="font-size:12.5px;color:var(--ink-2);">🎓 <strong>Examiner tip:</strong> A complete MVP that solves one problem well scores higher than an ambitious half-built system.</p>
+        </div>
+      </div>
+      <div class="col" style="gap:12px;">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body"><h4>Define the Core Problem</h4><p>What is the one thing your project solves? Write it in one sentence.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body"><h4>Map the Shortest Path</h4><p>List only the features needed for that one flow to work end-to-end.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body"><h4>Build & Validate Early</h4><p>Show working software to your supervisor at week 6–8. Catch misalignments early.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body"><h4>Iterate After MVP</h4><p>Once core works, layer on should-have and cosmetic features progressively.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body"><h4>Document the Journey</h4><p>Record what was cut and why. Examiners appreciate thoughtful scope decisions.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>BE IT — FINAL YEAR PROJECT GUIDE</span>
+      <span>MINIMUM VIABLE PRODUCT</span>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 7: Publication ───────────────────────── -->
+  <section class="slide" id="slide-7">
+    <div class="slide-number">06–07 / 07 &nbsp; PUBLICATION & DESIGN PRINCIPLES</div>
+    <div class="eyebrow">Report Writing · Conference Papers · Design Principles</div>
+    <h2>Publishing Your Work<br/>& Design Guidelines</h2>
+    <div class="grid-3" style="align-items:start;">
+      <div class="card blue">
+        <div class="card-icon">📄</div>
+        <h3>Project Report</h3>
+        <ul>
+          <li>Abstract — problem, method, results</li>
+          <li>Chapter: Introduction & Objectives</li>
+          <li>Chapter: Literature Review</li>
+          <li>Chapter: System Design (UML, ERD)</li>
+          <li>Chapter: Implementation & Testing</li>
+          <li>Chapter: Conclusion & Future Work</li>
+          <li>IEEE / APA references</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="card-icon">🏛️</div>
+        <h3>Conference / Journal</h3>
+        <ul>
+          <li>Target student tracks: ICACCI, NCICIT</li>
+          <li>Write a 4–6 page IEEE-format paper</li>
+          <li>Sections: Abstract, Intro, Related Work, Methodology, Results, Conclusion</li>
+          <li>Use tools: Overleaf (LaTeX), Word IEEE template</li>
+          <li>A publication = huge bonus in placement</li>
+        </ul>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">🎨</div>
+        <h3>Design Guidelines</h3>
+        <ul>
+          <li><strong>Consistency</strong> — uniform fonts, spacing, colours</li>
+          <li><strong>Simplicity</strong> — remove all unnecessary UI</li>
+          <li><strong>Feedback</strong> — every action gets a response</li>
+          <li><strong>Accessibility</strong> — WCAG 2.1 AA contrast</li>
+          <li><strong>Mobile-first</strong> — design for small screen first</li>
+          <li><strong>Error prevention</strong> — validate before submit</li>
+        </ul>
+      </div>
+      <div class="card" style="grid-column:span 2;">
+        <div class="card-icon">✅</div>
+        <h3>Final Submission Checklist</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:8px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:4px 0;border-bottom:1px solid var(--rule);">
+            <span style="color:var(--green);">✔</span> Source code on GitHub with README
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:4px 0;border-bottom:1px solid var(--rule);">
+            <span style="color:var(--green);">✔</span> Live demo deployed (Render / Vercel)
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:4px 0;border-bottom:1px solid var(--rule);">
+            <span style="color:var(--green);">✔</span> Test case document with results
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:4px 0;border-bottom:1px solid var(--rule);">
+            <span style="color:var(--green);">✔</span> User manual / help documentation
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:4px 0;">
+            <span style="color:var(--green);">✔</span> Final project report (bound + digital)
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:4px 0;">
+            <span style="color:var(--green);">✔</span> Presentation slides (10–15 slides)
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="stat">3</span>
+        <span class="stat-label">KEYS TO SUCCESS</span>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
+          <p style="font-size:11px;color:#C0B8B0;">① Start early, fail fast, iterate</p>
+          <p style="font-size:11px;color:#C0B8B0;">② Build what works, not what impresses</p>
+          <p style="font-size:11px;color:#C0B8B0;">③ Document every decision you make</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>BE IT — FINAL YEAR PROJECT GUIDE</span>
+      <span>GOOD LUCK! 🎓</span>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<!-- ── Navigation ──────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <button id="btn-prev" onclick="go(-1)" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <div class="progress" id="progress">1 / 7</div>
+  <button id="btn-next" onclick="go(1)">&#8594;</button>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsEl = document.getElementById('dots');
+  const progressEl = document.getElementById('progress');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  let current = 0;
+  let animating = false;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot-item' + (i === 0 ? ' active' : '');
+    d.onclick = () => go(i - current);
+    dotsEl.appendChild(d);
+  });
+
+  function go(dir) {
+    if (animating) return;
+    const next = current + dir;
+    if (next < 0 || next >= slides.length) return;
+    animating = true;
+
+    slides[current].classList.add('exit');
+    slides[current].classList.remove('active');
+
+    setTimeout(() => {
+      slides[current].classList.remove('exit');
+      current = next;
+      slides[current].classList.add('active');
+      update();
+      setTimeout(() => { animating = false; }, 480);
+    }, 320);
+  }
+
+  function update() {
+    progressEl.textContent = `${current + 1} / ${slides.length}`;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === slides.length - 1;
+    document.querySelectorAll('.dot-item').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+  });
+
+  // Touch swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+
+  update();
+</script>
+</body>
+</html>
